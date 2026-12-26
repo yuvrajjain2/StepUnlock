@@ -39,7 +39,7 @@ class MainActivity : Activity() {
         val chosen = p.getStringSet("apps", emptySet())!!.toMutableSet()
         val safe = setOf(packageName, "com.android.settings", "com.google.android.apps.maps",
             "com.google.android.apps.nbu.paisa.user", "com.phonepe.app", "net.one97.paytm",
-            getSystemService(TelecomManager::class.java).defaultDialer)
+            getSystemService(TelecomManager::class.java).defaultDialerPackage)
         packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
             .map { it.activityInfo.packageName to it.loadLabel(packageManager).toString() }
             .filter { it.first !in safe }.distinctBy { it.first }.sortedBy { it.second.lowercase() }
